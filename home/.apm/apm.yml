@@ -5,4 +5,4 @@ targets:
   - claude
 dependencies:
   apm:
-    - nanaism/yomiyasu#v3.3.0
+    - nanaism/yomiyasu#v3.4.1
