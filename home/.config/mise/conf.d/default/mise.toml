@@ -9,7 +9,7 @@ tokei = "conda:tokei"
 apm = { version = "0.39.1", python = "3.15.2" }
 bat = "0.26.1"
 eza = "0.23.5"
-fastfetch = "2.71.0"
+fastfetch = "2.72.0"
 fzf = "0.75.0"
 gh = "2.106.0"
 lazygit = "0.66.3"
