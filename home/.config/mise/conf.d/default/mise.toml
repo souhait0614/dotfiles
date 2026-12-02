@@ -13,7 +13,7 @@ fastfetch = "2.72.0"
 fzf = "0.75.0"
 gh = "2.106.0"
 lazygit = "0.66.3"
-ripgrep = "15.2.0"
+ripgrep = "16.0.0"
 sheldon = "0.8.5"
 tokei = { version = "15.0.0", channel = "conda-forge" }
 uv = "0.13.10"
