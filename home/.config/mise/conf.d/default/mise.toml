@@ -17,7 +17,7 @@ ripgrep = "15.2.0"
 sheldon = "0.8.6"
 tokei = { version = "15.0.0", channel = "conda-forge" }
 uv = "0.13.13"
-zoxide = "0.10.0"
+zoxide = "0.11.0"
 
 [shell_alias]
 ls = "eza --git"
