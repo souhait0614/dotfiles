@@ -8,7 +8,7 @@ export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_STATE_HOME="$HOME/.local/state"
 
 if [[ "$OSTYPE" == darwin* ]]; then
-  export SSH_AUTH_SOCK="$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
+  export SSH_AUTH_SOCK="${HOME}/.keyguard/ssh-agent.sock"
 fi
 
 path=(

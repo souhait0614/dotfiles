@@ -13,9 +13,11 @@ casks = [
   "inkscape",
   "karabiner-elements",
   "keyboardcleantool",
+  "keyguard",
   "opencode-desktop",
   "openmtp",
   "orbstack",
+  "rex-app",
   "tailscale-app",
   "tinycast",
   "upscayl",
@@ -28,7 +30,6 @@ casks = [
 
 [masApps]
 Amphetamine = 937984704
-Bitwarden = 1352778147
 "Draw Things" = 6444050820
 RunCatNeo = 6757801838
 Shelv = 6762255865
