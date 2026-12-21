@@ -44,7 +44,8 @@ main() {
   esac
   [[ "$(id -u)" != 0 ]] || die "Run mise bootstrap as your login user, not root."
   developer_dir="$(xcode-select --print-path 2>/dev/null)" \
-    && [[ -d "$developer_dir" && -x "$developer_dir/usr/bin/clang" ]] \
+    && [[ -d "$developer_dir" ]] \
+    && xcrun --find clang >/dev/null 2>&1 \
     || die "Install Command Line Tools with xcode-select --install first."
   repo_root="$(CDPATH= cd "$(dirname "$script_path")/.." && pwd -P)"
   source "$repo_root/scripts/bootstrap.sh"
