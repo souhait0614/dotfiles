@@ -76,5 +76,4 @@ jobs:
           MISE_AGE_KEY: ${{ secrets.DOTFILES_ENCRYPT_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           NIX_CONFIG: access-tokens = github.com=${{ github.token }}
-          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: bash scripts/bootstrap.sh souhait --yes
