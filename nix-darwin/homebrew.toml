@@ -1,4 +1,4 @@
-taps = ["abue-ammar/tinycast", "artginzburg/tap", "li-na/zed-i18n", "phibrowser/tap"]
+taps = ["artginzburg/tap", "phibrowser/tap"]
 
 brews = ["curl", "ffmpeg", "git", "gnupg", "mas", "mole", "nano", "openssl@3"]
 
@@ -7,6 +7,7 @@ casks = [
   "apparency",
   "audacity",
   "azookey",
+  "deepseek-harness",
   "firefox@developer-edition",
   "ghostty@tip",
   "iina",
@@ -14,9 +15,9 @@ casks = [
   "karabiner-elements",
   "keyboardcleantool",
   "keyguard",
-  "opencode-desktop",
   "openmtp",
   "orbstack",
+  "phi",
   "rex-app",
   "tailscale-app",
   "tinycast",
@@ -24,8 +25,6 @@ casks = [
   "vesktop",
   "visual-studio-code",
   "xcodes-app",
-  "li-na/zed-i18n/zed-i18n",
-  "phibrowser/tap/phi",
 ]
 
 [masApps]
