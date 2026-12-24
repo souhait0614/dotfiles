@@ -1,6 +1,7 @@
 min_version = "2026.11.8"
 
 [tools]
+age = "1.4.0"
 node = "26.14.0"
 pnpm = "12.26.0"
 
@@ -62,6 +63,13 @@ fi
 [tasks.profile]
 description = "プロファイルの選択と適用"
 run = "bash scripts/bootstrap.sh"
+raw_args = true
+interactive = true
+env = { DOTFILES_MISE_BIN = "{{ mise_bin }}" }
+
+[tasks.age-edit]
+description = "age 暗号化された値をエディターで編集して再暗号化"
+run = "bash scripts/age-edit.sh"
 raw_args = true
 interactive = true
 env = { DOTFILES_MISE_BIN = "{{ mise_bin }}" }

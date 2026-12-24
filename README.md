@@ -64,13 +64,17 @@ mise run profile
 mise run profile work_a
 ```
 
-各プロファイルの `vars.git_profile` は mise の age 暗号化機能で暗号化しており、適用時に `~/.config/git/profile.gitconfig` へ復号・展開されます。Git 設定を更新する場合は次のコマンドで再暗号化し、該当プロファイルの `[vars]` を更新します。
+各プロファイルの `vars.git_profile` は mise の age 暗号化機能で暗号化しており、適用時に `~/.config/git/profile.gitconfig` へ復号・展開されます。Git 設定を更新する場合は次のコマンドを実行すると、有効なプロファイルの値を復号してエディターで開き、保存時に再暗号化して `mise.<profile>.toml` を書き換えます。`$VISUAL`、`$EDITOR` の順に使われます。`git_profile` 以外の age 暗号化された値にも同じコマンドを使えます。
 
 ```sh
-mise set --file /tmp/encrypted-profile.toml --age-encrypt \
-  --age-key-file ~/.dotfiles-encrypt-key.txt --stdin git_profile \
-  < ~/.config/git/profile.gitconfig
+# 有効なプロファイルの git_profile を編集
+mise run age-edit git_profile
+
+# 対象の設定ファイルを指定して編集
+mise run age-edit git_profile mise.souhait.toml
 ```
+
+変更は `mise bootstrap` で適用します。
 
 ### キー割り当て
 
@@ -128,7 +132,7 @@ mise dotfiles add --path mise.toml --source home/.editorconfig --dry-run ~/.edit
 
 ```sh
 # 開発用ツールと Git フックの導入
-mise install node pnpm
+mise install age node pnpm
 mise exec -- pnpm install --frozen-lockfile
 
 # フォーマットの実行・確認
