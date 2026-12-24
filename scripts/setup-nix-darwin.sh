@@ -21,6 +21,26 @@ homebrew_is_present() {
   [[ -x /opt/homebrew/bin/brew ]]
 }
 
+nix_darwin_fingerprint() {
+  local nix_darwin_dir="$1" file
+  {
+    printf 'DOTFILES_USERNAME=%s\n' "$DOTFILES_USERNAME"
+    printf 'DOTFILES_HOME=%s\n' "$DOTFILES_HOME"
+    printf 'DOTFILES_PROFILE=%s\n' "${DOTFILES_PROFILE:-}"
+    if [[ "${CI:-}" = true ]]; then
+      printf 'CI=true\n'
+    else
+      printf 'CI=false\n'
+    fi
+    # lix-version は初回導入時だけ使うため含めない
+    while IFS= read -r file; do
+      printf 'file=%s\n' "${file#"$nix_darwin_dir"/}"
+      cat "$file"
+      printf '\n'
+    done < <(find "$nix_darwin_dir" -type f ! -name '.*' ! -name 'lix-version' -print | LC_ALL=C sort)
+  } | shasum -a 256 | awk '{print $1}'
+}
+
 main() {
   local repo_root nix_command lix_version developer_dir
   local script_path="${BASH_SOURCE[0]}"
@@ -51,6 +71,20 @@ main() {
   source "$repo_root/scripts/bootstrap.sh"
   check_sudo_local
   lix_version="${DOTFILES_LIX_VERSION:?Run this script through mise bootstrap or mise run bootstrap.}"
+  DOTFILES_USERNAME="$(id -un)"
+  DOTFILES_HOME="$HOME"
+  export DOTFILES_USERNAME DOTFILES_HOME
+  state_home="${XDG_STATE_HOME:-"$HOME/.local/state"}"
+  stamp_file="$state_home/dotfiles/nix-darwin.stamp"
+  fingerprint="$(nix_darwin_fingerprint "$repo_root/nix-darwin")"
+  current_system="$(readlink /run/current-system 2>/dev/null || true)"
+  if [[ "${DOTFILES_FORCE_NIX:-}" != 1 && -n "$current_system" && -e /run/current-system ]] \
+    && homebrew_is_present && find_nix >/dev/null 2>&1; then
+    if [[ -f "$stamp_file" && "$(cat "$stamp_file")" = "$fingerprint $current_system" ]]; then
+      printf '%s\n' "nix-darwin: no changes since the last apply; skipping (set DOTFILES_FORCE_NIX=1 to reapply)."
+      return
+    fi
+  fi
   installer_file="$(mktemp)"
   trap 'rm -f "$installer_file"' EXIT
   sudo -v
@@ -71,13 +105,13 @@ main() {
     homebrew_is_present || die "The Homebrew installer did not provide brew."
   fi
 
-  DOTFILES_USERNAME="$(id -un)"
-  DOTFILES_HOME="$HOME"
-  export DOTFILES_USERNAME DOTFILES_HOME
   sudo -H --preserve-env=DOTFILES_USERNAME,DOTFILES_HOME,DOTFILES_PROFILE,CI,NIX_CONFIG \
     "$nix_command" --extra-experimental-features "nix-command flakes" \
     run "path:$repo_root/nix-darwin#darwin-rebuild" --impure -- \
     switch --flake "path:$repo_root/nix-darwin#default" --impure
+  mkdir -p "$(dirname "$stamp_file")"
+  applied_system="$(readlink /run/current-system 2>/dev/null || true)"
+  printf '%s %s\n' "$fingerprint" "$applied_system" > "$stamp_file"
 }
 
 if [[ "${BASH_SOURCE[0]}" = "$0" ]]; then

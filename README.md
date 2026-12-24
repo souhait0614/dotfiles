@@ -40,6 +40,8 @@ mise bootstrap
 
 bootstrap は mise の Zsh 補完もインストールし、Zsh 起動時に読み込めるよう設定します。
 
+macOS では、nix-darwin の設定や環境に変更がなく、前回適用したシステムがそのまま残っている場合、Nix の適用はスキップされます。設定を変更せずに再適用したい場合は `DOTFILES_FORCE_NIX=1 mise bootstrap` を実行します。
+
 macOS では Bitwarden の SSH エージェントを使用します。`SSH_AUTH_SOCK` は Zsh の起動時に設定されます。
 
 ### WSL
