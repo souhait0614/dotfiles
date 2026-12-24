@@ -25,7 +25,6 @@ key_file = "~/.dotfiles-encrypt-key.txt"
 "~/.ssh" = { permissions = "0700" }
 "~/.ssh/config" = { source = "home/.ssh/config.tera", mode = "template", permissions = "0600" }
 "~/.ssh/conf.d" = { permissions = "0700" }
-"~/.ssh/conf.d/00-github" = { source = "home/.ssh/conf.d/00-github.tera", mode = "template", permissions = "0600" }
 "~/.ssh/conf.d/00-ssh" = { source = "home/.ssh/conf.d/00-ssh", mode = "copy", permissions = "0600" }
 
 [bootstrap.hooks]
