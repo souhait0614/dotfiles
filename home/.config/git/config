@@ -56,6 +56,9 @@
 [status]
     showStash = true
 
+[ghq]
+    root = ~/devroom
+
 [include]
     path = ./alias.gitconfig
     path = ./profile.gitconfig
