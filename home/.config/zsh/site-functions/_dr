@@ -1,0 +1,13 @@
+#compdef dr
+
+_dr() {
+  local -a repos
+  repos=(${(f)"$(ghq list)"})
+  (( ${#repos} )) && _describe 'repository' repos
+}
+
+if [[ "$funcstack[1]" = "_dr" ]]; then
+  _dr "$@"
+else
+  compdef _dr dr
+fi
