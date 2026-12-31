@@ -2,7 +2,12 @@
 
 function fzf_history() {
   local selected
-  selected=$(history -r -n 1 | fzf --height 40% --tiebreak index --query "$LBUFFER") || return
+  (( ${#history} )) || return
+  selected=$(
+    print -rN -- "${history[@]}" |
+      fzf --read0 --tac --height 40% --tiebreak index \
+        --query "${LBUFFER##*$'\n'}"
+  ) || return
   BUFFER="$selected"
   CURSOR=$#BUFFER
   zle reset-prompt
