@@ -36,11 +36,6 @@ github = "zsh-users/zsh-completions"
 # renovate: branch=master
 rev = "5ba9d709dc8995a18e9c9e7278558e550c833496"
 
-[plugins.zsh-history-substring-search]
-github = "zsh-users/zsh-history-substring-search"
-# renovate: branch=master
-rev = "a0bdb0d47dbaba31dba2db7af8c48a5d9c74049a"
-
 [plugins.zsh-replace-multiple-dots]
 github = "momo-lab/zsh-replace-multiple-dots"
 # renovate: branch=master
