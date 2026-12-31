@@ -8,7 +8,7 @@ export HISTSIZE=100000
 export SAVEHIST=100000
 
 setopt hist_ignore_dups extended_history hist_ignore_all_dups hist_ignore_space
-setopt hist_verify hist_reduce_blanks hist_save_no_dups hist_no_store hist_expand share_history
+setopt hist_verify hist_save_no_dups hist_no_store hist_expand share_history
 
 sheldon_source="$(sheldon source)" || return
 eval "$sheldon_source"
