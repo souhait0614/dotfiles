@@ -6,6 +6,8 @@ defer = "{% for file in files %}zsh-defer source \"{{ file }}\"\n{% endfor %}"
 
 [plugins.zsh-defer]
 github = "romkatv/zsh-defer"
+# renovate: branch=master
+rev = "53a26e287fbbe2dcebb3aa1801546c6de32416fa"
 apply = ["source"]
 
 [plugins.compinit]
@@ -16,24 +18,38 @@ zsh-defer -a -t0.01 compinit -d "$XDG_STATE_HOME/zsh/zcompdump"
 
 [plugins.fzf-tab]
 github = "aloxaf/fzf-tab"
+# renovate: branch=master
+rev = "ff1c4ad3d9bbb86d5ca27a3321476e1d1d7a323b"
 
 [plugins.zsh-autosuggestions]
 github = "zsh-users/zsh-autosuggestions"
+# renovate: branch=master
+rev = "85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5"
 
 [plugins.fast-syntax-highlighting]
 github = "zdharma/fast-syntax-highlighting"
+# renovate: branch=main
+rev = "3bd4aa2450066f86b6a61e0426a50ac8b42061aa"
 
 [plugins.zsh-completions]
 github = "zsh-users/zsh-completions"
+# renovate: branch=master
+rev = "5ba9d709dc8995a18e9c9e7278558e550c833496"
 
 [plugins.zsh-history-substring-search]
 github = "zsh-users/zsh-history-substring-search"
+# renovate: branch=master
+rev = "a0bdb0d47dbaba31dba2db7af8c48a5d9c74049a"
 
 [plugins.zsh-replace-multiple-dots]
 github = "momo-lab/zsh-replace-multiple-dots"
+# renovate: branch=master
+rev = "dd2a68b031fc86e2f10f34451e0d79cdb4981bfd"
 
 [plugins.pure]
 github = "sindresorhus/pure"
+# renovate: branch=main
+rev = "d88d3653f578f8223b6ab28ce23b90440af87a88"
 use = ["async.zsh", "pure.zsh"]
 # defer するとプロンプトが反映されないため即時読み込む
 apply = ["source"]

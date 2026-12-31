@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Renovate で更新する mise インストーラーのバージョン
+mise_installer_version="2026.12.22"
+
 die() {
   printf 'Error: %s\n' "$*" >&2
   exit 1
@@ -207,8 +210,11 @@ ensure_mise() {
   fi
   if [[ -z "$mise_command" ]]; then
     work_dir="$(mktemp -d "${TMPDIR:-/tmp}/dotfiles-migration.XXXXXX")"
-    curl -fsSL https://mise.run -o "$work_dir/install-mise.sh"
-    MISE_INSTALL_PATH="$work_dir/mise" sh "$work_dir/install-mise.sh"
+    curl --proto '=https' --proto-redir '=https' --tlsv1.2 --retry 3 -fsSL \
+      https://mise.run -o "$work_dir/install-mise.sh"
+    MISE_VERSION="$mise_installer_version" \
+      MISE_INSTALL_PATH="$work_dir/mise" \
+      sh "$work_dir/install-mise.sh"
     "$work_dir/mise" bootstrap --help >/dev/null
     backup_path "$HOME/.local/bin/mise"
     mkdir -p "$HOME/.local/bin"

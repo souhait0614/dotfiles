@@ -40,6 +40,49 @@
     },
     {
       "customType": "regex",
+      "description": "Lix インストーラーのバージョン",
+      "managerFilePatterns": ["/^nix-darwin/lix-installer-version$/"],
+      "matchStrings": ["^\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)\\s*$"],
+      "datasourceTemplate": "forgejo-tags",
+      "registryUrlTemplate": "https://git.lix.systems",
+      "packageNameTemplate": "lix-project/lix-installer",
+      "versioningTemplate": "semver-coerced"
+    },
+    {
+      "customType": "regex",
+      "description": "Homebrew インストーラーのコミット",
+      "managerFilePatterns": ["/^scripts/setup-nix-darwin\\.sh$/"],
+      "matchStrings": [
+        "raw\\.githubusercontent\\.com/Homebrew/install/(?<currentDigest>[0-9a-f]{40})/install\\.sh"
+      ],
+      "datasourceTemplate": "git-refs",
+      "depNameTemplate": "Homebrew/install",
+      "packageNameTemplate": "https://github.com/Homebrew/install",
+      "currentValueTemplate": "main"
+    },
+    {
+      "customType": "regex",
+      "description": "mise インストーラーのバージョン",
+      "managerFilePatterns": ["/^scripts/migrate\\.sh$/"],
+      "matchStrings": ["mise_installer_version=\"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "jdx/mise",
+      "packageNameTemplate": "jdx/mise",
+      "versioningTemplate": "semver-coerced"
+    },
+    {
+      "customType": "regex",
+      "description": "Sheldon プラグインのリビジョン",
+      "managerFilePatterns": ["/^home/\\.config/sheldon/plugins\\.toml$/"],
+      "matchStrings": [
+        "github\\s*=\\s*\"(?<depName>[^\"]+)\"\\n# renovate: branch=(?<branch>[a-z]+)\\nrev\\s*=\\s*\"(?<currentDigest>[0-9a-f]{40})\""
+      ],
+      "datasourceTemplate": "git-refs",
+      "packageNameTemplate": "https://github.com/{{depName}}",
+      "currentValueTemplate": "{{branch}}"
+    },
+    {
+      "customType": "regex",
       "description": "apm 用の Python バージョン",
       "managerFilePatterns": ["/^home/\\.config/mise/conf\\.d/default/mise\\.toml$/"],
       "matchStrings": [

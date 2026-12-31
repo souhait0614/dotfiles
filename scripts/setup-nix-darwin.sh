@@ -32,17 +32,17 @@ nix_darwin_fingerprint() {
     else
       printf 'CI=false\n'
     fi
-    # lix-version は初回導入時だけ使うため含めない
+    # lix-version と lix-installer-version は初回導入時だけ使うため含めない
     while IFS= read -r file; do
       printf 'file=%s\n' "${file#"$nix_darwin_dir"/}"
       cat "$file"
       printf '\n'
-    done < <(find "$nix_darwin_dir" -type f ! -name '.*' ! -name 'lix-version' -print | LC_ALL=C sort)
+    done < <(find "$nix_darwin_dir" -type f ! -name '.*' ! -name 'lix-version' ! -name 'lix-installer-version' -print | LC_ALL=C sort)
   } | shasum -a 256 | awk '{print $1}'
 }
 
 main() {
-  local repo_root nix_command lix_version developer_dir
+  local repo_root nix_command lix_version lix_installer_version developer_dir
   local script_path="${BASH_SOURCE[0]}"
   case "$(uname -s):$(uname -m)" in
     Linux:aarch64|Linux:arm64|Linux:x86_64)
@@ -71,6 +71,10 @@ main() {
   source "$repo_root/scripts/bootstrap.sh"
   check_sudo_local
   lix_version="${DOTFILES_LIX_VERSION:?Run this script through mise bootstrap or mise run bootstrap.}"
+  [[ -f "$repo_root/nix-darwin/lix-installer-version" ]] \
+    || die "Missing nix-darwin/lix-installer-version."
+  lix_installer_version="$(tr -d '[:space:]' < "$repo_root/nix-darwin/lix-installer-version")"
+  [[ -n "$lix_installer_version" ]] || die "nix-darwin/lix-installer-version is empty."
   DOTFILES_USERNAME="$(id -un)"
   DOTFILES_HOME="$HOME"
   export DOTFILES_USERNAME DOTFILES_HOME
@@ -93,6 +97,7 @@ main() {
     curl --proto '=https' --proto-redir '=https' --tlsv1.2 --retry 3 -fsSL \
       https://install.lix.systems/lix -o "$installer_file"
     NIX_INSTALLER_NIX_PACKAGE_URL="https://releases.lix.systems/lix/lix-$lix_version/lix-$lix_version-aarch64-darwin.tar.xz" \
+      NIX_INSTALLER_BINARY_ROOT="https://install.lix.systems/lix/$lix_installer_version" \
       sh "$installer_file" install --no-confirm
     nix_command="$(find_nix)" || die "The Lix installer did not provide a nix executable."
   fi
