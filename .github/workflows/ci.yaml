@@ -10,6 +10,8 @@ on:
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
+      - ".oxfmtrc.json"
+      - "tsconfig.json"
       - "nix-darwin/**"
       - "renovate.json"
       - "scripts/**"
@@ -22,6 +24,8 @@ on:
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
+      - ".oxfmtrc.json"
+      - "tsconfig.json"
       - "nix-darwin/**"
       - "renovate.json"
       - "scripts/**"
@@ -35,6 +39,41 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  static_checks:
+    name: static_checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js and pnpm
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        with:
+          install_args: node pnpm
+          cache: false
+          env: false
+
+      - name: Install dependencies
+        run: mise exec -- pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Typecheck
+        run: mise exec -- pnpm typecheck
+
+      - name: Check formatting
+        run: mise exec -- pnpm fmt:check
+
+      - name: Check shell syntax
+        run: |
+          for file in scripts/*.sh scripts/hooks/*.sh; do
+            bash -n "$file"
+          done
+
   apply_test:
     if: >-
       github.actor != 'dependabot[bot]' &&
