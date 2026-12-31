@@ -45,7 +45,7 @@ add_backup_path() {
   local target="$1" existing
   local retained=()
   case "$target" in
-    "$HOME/.ssh/config"|"$HOME/.ssh/conf.d/00-github"|"$HOME/.ssh/conf.d/00-ssh")
+    "$HOME/.ssh/config"|"$HOME/.ssh/conf.d/00-ssh")
       [[ "$ssh_mode" != skip ]] || return 0
       ;;
     "$HOME/.ssh"|"$HOME/.ssh/"*|"$HOME/.gnupg"|"$HOME/.gnupg/"*|\
@@ -76,7 +76,7 @@ collect_backup_paths() {
     "$HOME/.zshenv" "$HOME/.apm" "$HOME/deno_scripts" \
     "$HOME/.claude/keybindings.json" \
     "$HOME/.copilot/copilot-instructions.md" "$HOME/.copilot/settings.json" \
-    "$HOME/.ssh/config" "$HOME/.ssh/conf.d/00-github" "$HOME/.ssh/conf.d/00-ssh" \
+    "$HOME/.ssh/config" "$HOME/.ssh/conf.d/00-ssh" \
     "$config_home/ghostty/config" "$config_home/herdr/config.toml" \
     "$config_home/tinycast/settings.json" "$config_home/karabiner/karabiner.json" \
     "$config_home/git/config" "$config_home/git/alias.gitconfig" "$config_home/git/ignore" \
