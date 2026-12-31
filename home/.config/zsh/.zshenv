@@ -25,3 +25,7 @@ if [[ -x /opt/homebrew/bin/brew ]]; then
   fi
   source "$cache_file"
 fi
+
+if [[ ! -o interactive && ! -o login ]] && command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate zsh --shims)"
+fi
