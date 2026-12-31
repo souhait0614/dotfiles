@@ -63,3 +63,4 @@ local = "~/.config/zsh/plugins/"
 [plugins.site-functions]
 local = "~/.config/zsh/site-functions/"
 use = ["_*"]
+apply = ["fpath"]
