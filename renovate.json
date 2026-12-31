@@ -62,16 +62,6 @@
     },
     {
       "customType": "regex",
-      "description": "mise インストーラーのバージョン",
-      "managerFilePatterns": ["/^scripts/migrate\\.sh$/"],
-      "matchStrings": ["mise_installer_version=\"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "jdx/mise",
-      "packageNameTemplate": "jdx/mise",
-      "versioningTemplate": "semver-coerced"
-    },
-    {
-      "customType": "regex",
       "description": "Sheldon プラグインのリビジョン",
       "managerFilePatterns": ["/^home/\\.config/sheldon/plugins\\.toml$/"],
       "matchStrings": [

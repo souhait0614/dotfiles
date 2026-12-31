@@ -48,9 +48,9 @@ macOS では Bitwarden の SSH エージェントを使用します。`SSH_AUTH_
 
 シンボリックリンクやファイル権限を扱うため、ホームディレクトリとリポジトリは `/mnt/c` などの Windows ドライブではなく WSL の Linux ファイルシステム上に置いてください。mise・Zsh・Bash・curl・Git は WSL 内に用意し、ログインシェルも WSL 内の Zsh に設定してください。
 
-WSL では `bash scripts/bootstrap.sh souhait` と `bash scripts/migrate.sh` が `~/.ssh` の管理をスキップするか確認します。Windows と `~/.ssh` を共有しているなら、そのまま Enter を押してください。スキップ時は SSH 設定の配置や権限変更だけでなく、移行時の SSH 設定の退避も行いません。Windows 側の SSH エージェントの設定は変更しません。
+WSL では `bash scripts/bootstrap.sh souhait` が `~/.ssh` の管理をスキップするか確認します。Windows と `~/.ssh` を共有しているなら、そのまま Enter を押してください。スキップ時は SSH 設定の配置や権限変更を行いません。Windows 側の SSH エージェントの設定は変更しません。
 
-`--yes`、`--dry-run`、端末入力のない実行では、指定がなければ SSH をスキップします。WSL 専用の `~/.ssh` に適用する場合は `DOTFILES_SSH=apply bash scripts/bootstrap.sh souhait --yes` と指定できます。`DOTFILES_SSH=skip` を指定すると、対話なしで SSH をスキップします。どちらの指定も移行スクリプトで使えます。
+`--yes`、`--dry-run`、端末入力のない実行では、指定がなければ SSH をスキップします。WSL 専用の `~/.ssh` に適用する場合は `DOTFILES_SSH=apply bash scripts/bootstrap.sh souhait --yes` と指定できます。`DOTFILES_SSH=skip` を指定すると、対話なしで SSH をスキップします。
 
 `mise bootstrap` による再適用では保存済みのプロファイルと SSH の選択を使います。WSL で選択をまだ保存していない場合や変更する場合は、`bash scripts/bootstrap.sh souhait` を実行してください。
 
@@ -94,22 +94,6 @@ mise run karabiner
 ```
 
 生成時に `~/.config/karabiner/karabiner.json` 全体を置き換えるため、GUI 側だけで加えた変更は保持されません。
-
-### 旧環境（chezmoi + Nix）からの移行
-
-[使い方](#使い方) の手順でクローンしたあと、bootstrap の代わりに移行スクリプトを実行します。ただし、`~/.dotfiles` が旧 chezmoi のソースディレクトリ自体、またはその配下にある場合は、旧ソースディレクトリの外にクローンしてください。移行スクリプトは旧設定を `~/.local/state/dotfiles-migration/backup.*` に退避したあと、nix-darwin と Nix/Lix をアンインストールして新環境をセットアップします。
-
-Nix/Lix の削除はシステム全体と他のユーザーに影響します。Nix ストアはバックアップされません。削除に使うインストーラーと記録は `~/.local/state/dotfiles-migration/uninstaller.*` に保存されます。中断後に未マウントの Nix Store ボリュームが残っている場合は、旧環境の削除を完了してから再実行してください。
-
-macOS の `/etc/pam.d/sudo_local` に既存の通常ファイルがある場合は、内容を確認してから別名に退避してください。既存の退避ファイルを上書きしないでください。
-
-```sh
-# 変更内容を確認
-bash scripts/migrate.sh --dry-run
-
-# 移行を実行
-bash scripts/migrate.sh
-```
 
 ## 構成
 
