@@ -7,7 +7,8 @@ export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 
-if [[ "$OSTYPE" == darwin* && -z "${SSH_AUTH_SOCK:-}" && -S "$HOME/.keyguard/ssh-agent.sock" ]]; then
+# Keyguard のソケットがあれば、macOS の既存 SSH_AUTH_SOCK より優先する
+if [[ "$OSTYPE" == darwin* && -S "$HOME/.keyguard/ssh-agent.sock" ]]; then
   export SSH_AUTH_SOCK="${HOME}/.keyguard/ssh-agent.sock"
 fi
 
