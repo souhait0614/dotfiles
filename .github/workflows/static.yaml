@@ -1,0 +1,91 @@
+name: Static Checks
+
+on:
+  push:
+    paths:
+      - ".github/workflows/**"
+      - "README.md"
+      - "AGENTS.md"
+      - "home/**"
+      - "nix-darwin/**"
+      - "mise*.toml"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".oxfmtrc.json"
+      - "tsconfig.json"
+      - ".commitlintrc.json"
+      - "lefthook.yml"
+      - "renovate.json"
+      - "scripts/**"
+  pull_request:
+    paths:
+      - ".github/workflows/**"
+      - "README.md"
+      - "AGENTS.md"
+      - "home/**"
+      - "nix-darwin/**"
+      - "mise*.toml"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".oxfmtrc.json"
+      - "tsconfig.json"
+      - ".commitlintrc.json"
+      - "lefthook.yml"
+      - "renovate.json"
+      - "scripts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static_checks:
+    name: static_checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js and pnpm
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        with:
+          install_args: node pnpm
+          cache: false
+          env: false
+
+      - name: Install dependencies
+        run: mise exec -- pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Typecheck
+        run: mise exec -- pnpm typecheck
+
+      - name: Check formatting
+        run: mise exec -- pnpm fmt:check
+
+      - name: Check shell syntax
+        run: |
+          for file in scripts/*.sh scripts/hooks/*.sh; do
+            bash -n "$file"
+          done
+
+      - name: Check zsh syntax
+        run: |
+          if ! command -v zsh >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y zsh
+          fi
+          for file in home/.zshenv home/.config/zsh/.zshenv home/.config/zsh/.zprofile home/.config/zsh/.zshrc home/.config/zsh/plugins/*.zsh home/.config/zsh/site-functions/_dr; do
+            zsh -n "$file"
+          done
