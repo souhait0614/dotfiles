@@ -2,7 +2,8 @@
 
 typeset -Ug path PATH
 
-export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+# dotfiles の配置先を ~/.config に固定しているため、XDG_CONFIG_HOME も固定する
+export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
