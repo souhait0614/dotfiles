@@ -3,9 +3,10 @@
 function fzf_history() {
   local selected
   (( ${#history} )) || return
+  # $history は新しい順に並んでいる
   selected=$(
     print -rN -- "${history[@]}" |
-      fzf --read0 --tac --height 40% --tiebreak index \
+      fzf --read0 --height 40% --tiebreak index \
         --query "${LBUFFER##*$'\n'}"
   ) || return
   BUFFER="$selected"
